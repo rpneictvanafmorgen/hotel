@@ -1,0 +1,27 @@
+{# {% extends 'admin/layout.html.twig' %} #}
+
+{% block body_id 'admin_room_edit' %}
+
+{% block main %}
+    <h1>{{ 'title.edit_room'|trans({id: post.id}) }}</h1>
+
+    {{ include('admin/room/_form.html.twig', {
+        form: form,
+        button_label: 'action.save'|trans,
+        include_back_to_home_link: true,
+    }, with_context: false) }}
+{% endblock %}
+
+{% block sidebar %}
+    <div class="section">
+        <a href="{{ path('admin_room_show', {id: post.id}) }}" class="btn btn-lg btn-block btn-success">
+            <twig:ux:icon name="tabler:eye"/> Kamer tonen
+        </a>
+    </div>
+
+    <div class="section actions">
+        {{ include('admin/room/_delete_form.html.twig', {post: post}, with_context: false) }}
+    </div>
+
+    {# {{ parent() }}   #}
+{% endblock %}

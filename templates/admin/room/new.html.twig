@@ -1,0 +1,23 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block body_id 'admin_room_new' %}
+
+{% block main %}
+    <h1>Nieuwe kamer</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}       
+
+        <button type="submit" class="btn btn-primary">
+            <twig:ux:icon name="tabler:save-changes"/> Kamer aanmaken
+        </button>
+        {{ form_widget(form.saveAndCreateNew, {label: 'Opslaan en nieuwe kamer aanmaken', attr: {class: 'btn btn-primary'}}) }}
+        <a href="{{ path('admin_post_index') }}" class="btn btn-link">
+            <twig:ux:icon name="tabler:list"/> Terug
+        </a>
+    {{ form_end(form) }}
+{% endblock %}
+
+{% block sidebar %}
+    {{ parent() }}  
+{% endblock %}

@@ -1,0 +1,18 @@
+{# Bootstrap modal, see https://getbootstrap.com/docs/5.3/components/modal/ #}
+<div class="modal fade" id="confirmationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h4>Kamer verwijderen</h4>           
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btnNo" data-bs-dismiss="modal">
+                    <twig:ux:icon name="tabler:ban"/> Annuleren
+                </button>
+                <button type="button" class="btn btn-danger" id="btnYes" data-bs-dismiss="modal">
+                    <twig:ux:icon name="tabler:trash"/> Kamer verwijderen
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

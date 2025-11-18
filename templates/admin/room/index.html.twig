@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Kamers</h1>
+{% for room in rooms %}
+    <tr>
+                <td>{{ room.name }}</td>              
+                
+                <td class="text-right">
+                    <div class="item-actions">
+                        <a href="{{ path('admin_room_show', {id: room.id}) }}" class="btn btn-sm btn-secondary">
+                            <twig:ux:icon name="tabler:eye"/> Bekijken
+                        </a>
+
+                        <a href="{{ path('admin_room_edit', {id: room.id}) }}" class="btn btn-sm btn-primary">
+                            <twig:ux:icon name="tabler:pencil"/> Bewerken
+                        </a>
+                    </div>
+                </td>
+            </tr>            
+{% endfor %}
+{% endblock %}
