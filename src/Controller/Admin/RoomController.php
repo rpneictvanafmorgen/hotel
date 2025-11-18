@@ -30,7 +30,7 @@ class RoomController extends AbstractController
     public function show(Room $room): Response
     {
         return $this->render('admin/room/show.html.twig', [
-            'post' => $room,
+            'room' => $room,
         ]);
     }
  
@@ -41,16 +41,16 @@ class RoomController extends AbstractController
     ): Response {
         $room = new Room();
 
-        $form = $this->createForm(Room::class, $room)
+        $form = $this->createForm(RoomType::class, $room)
             ->add('saveAndCreateNew', SubmitType::class)
         ;
 
         $form->handleRequest($request);
     
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($post);
+            $entityManager->persist($room);
             $entityManager->flush();           
-            $this->addFlash('success', 'Kamer aangemaakt');
+            $this->addFlash('success', 'post.created_successfully');
 
             /** @var SubmitButton $submit */
             $submit = $form->get('saveAndCreateNew');
@@ -63,7 +63,7 @@ class RoomController extends AbstractController
         }
 
         return $this->render('admin/room/new.html.twig', [
-            'post' => $post,
+            'room' => $room,
             'form' => $form,
         ]);
     }
@@ -76,19 +76,19 @@ class RoomController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            $this->addFlash('success', 'Kamer succesvol bijgewerkt');
+            $this->addFlash('success', 'post.updated_successfully');
 
             return $this->redirectToRoute('admin_room_edit', ['id' => $room->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('admin/room/edit.html.twig', [
-            'post' => $room,
+            'room' => $room,
             'form' => $form,
         ]);
     }
  
     #[Route('/rooms/{id:room}/delete', name: 'admin_room_delete', requirements: ['id' => Requirement::POSITIVE_INT], methods: ['POST'])]
-    #[IsGranted('delete', subject: 'post')]
+    // #[IsGranted('delete', subject: 'room')]
     public function delete(Request $request, Room $room, EntityManagerInterface $entityManager): Response
     {
         /** @var string|null $token */
@@ -101,7 +101,7 @@ class RoomController extends AbstractController
         $entityManager->remove($room);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Kamer succesvol verwijderd');
+        $this->addFlash('success', 'post.deleted_successfully');
 
         return $this->redirectToRoute('admin_room_index', [], Response::HTTP_SEE_OTHER);
     }

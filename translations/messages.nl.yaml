@@ -1,0 +1,11 @@
+action:
+  back_to_list: "Back to list"
+label:
+  cancel: "Cancel"
+  create_room: "Create room"
+  delete_room: "Delete room"
+title:
+  edit_room: "Edit room"
+  show_room: "Show room"
+  delete_room: "Delete room"
+  save_room: "Save room"

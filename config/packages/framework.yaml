@@ -1,5 +1,6 @@
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
+    default_locale: 'nl'
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
@@ -7,6 +8,7 @@ framework:
 
     #esi: true
     #fragments: true
+    
 
 when@test:
     framework:

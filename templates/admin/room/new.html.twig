@@ -9,11 +9,11 @@
         {{ form_row(form.name) }}       
 
         <button type="submit" class="btn btn-primary">
-            <twig:ux:icon name="tabler:save-changes"/> Kamer aanmaken
+            <twig:ux:icon name="tabler:device-floppy"/> {{ 'label.create_room'|trans }}
         </button>
-        {{ form_widget(form.saveAndCreateNew, {label: 'Opslaan en nieuwe kamer aanmaken', attr: {class: 'btn btn-primary'}}) }}
-        <a href="{{ path('admin_post_index') }}" class="btn btn-link">
-            <twig:ux:icon name="tabler:list"/> Terug
+        {{ form_widget(form.saveAndCreateNew, {label: 'label.save_and_create_new_room', attr: {class: 'btn btn-primary'}}) }}
+        <a href="{{ path('admin_room_index') }}" class="btn btn-link">
+            <twig:ux:icon name="tabler:list"/>  {{ 'action.back_to_list'|trans }}
         </a>
     {{ form_end(form) }}
 {% endblock %}

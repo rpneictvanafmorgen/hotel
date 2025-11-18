@@ -1,0 +1,24 @@
+action:
+  back_to_list: "Back to list"
+  create_room: "Create room"
+  delete_room: "Delete room"  
+  edit_room: "Edit room"
+label:
+  cancel: "Cancel"
+  create_room: "Create room"
+  delete_room: "Delete room"
+  edit_room: "Edit room"
+  save_and_create_new_room: "Save and create new room"
+  save_room: "Save room"
+  show_room: "Show room" 
+post:
+  created_succesfully: "Created succesfully"
+  deleted_successfully: "Deleted succesfully"
+  updated_successfully: "Updated succesfully"
+title:
+  create_room: "Create room"
+  delete_room: "Delete room"
+  edit_room: "Edit room"
+  save_room: "Save room"
+  show_room: "Show room"
+

@@ -29,8 +29,8 @@ final class RoomType extends AbstractType
             ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
                 /** @var Room $room */
                 $room = $event->getData();
-                if (null === $post->getSlug() && null !== $room->getName()) {
-                    $post->setSlug($this->slugger->slug($post->getName())->lower());
+                if ($room->getName() !== null) {
+                   // do stuff to use event listener
                 }
             })
         ;
