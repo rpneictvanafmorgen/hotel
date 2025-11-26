@@ -1,0 +1,14 @@
+App\Entity\UserRoom:
+  properties:
+    startAt:
+      - NotBlank: ~
+    endAt:
+      - NotBlank: ~
+      - GreaterThan:
+          propertyPath: startAt
+          message: "End date must be after the start date."
+
+  constraints:
+    - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+        fields: [user, room, startAt, endAt]
+        message: "This reservation already exists."

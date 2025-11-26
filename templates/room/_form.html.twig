@@ -1,0 +1,101 @@
+{# templates/room/_form.html.twig #}
+
+<div class="mb-3">
+    {{ form_label(form.name, 'Naam') }}
+    {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.name) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.price, 'Prijs per nacht (€)') }}
+    {{ form_widget(form.price, {'attr': {'class': 'form-control', 'placeholder': 'Bijv. 120'}}) }}
+    {{ form_errors(form.price) }}
+</div>
+
+<h5 class="mt-4">Afbeeldingen</h5>
+
+<div
+    id="room-images-collection"
+    {% if form.images.vars.prototype is defined %}
+        data-prototype="{{ form_widget(form.images.vars.prototype)|e('html_attr') }}"
+    {% endif %}
+>
+    {% for imageForm in form.images %}
+        {% set roomImage = imageForm.vars.data %}
+
+        <div class="image-item border rounded p-3 mb-2">
+
+            {% if roomImage and roomImage.filename %}
+                <div class="mb-2">
+                    <img
+                        src="{{ asset('uploads/rooms/' ~ roomImage.filename) }}"
+                        alt="Afbeelding voor {{ form.vars.value.name ?? 'kamer' }}"
+                        class="img-fluid rounded"
+                        style="max-height: 120px;"
+                    >
+                </div>
+            {% endif %}
+
+            <div class="row g-2">
+                <div class="col-md-8 mb-2">
+                    {{ form_label(imageForm.file, 'Afbeeldingsbestand') }}
+                    {{ form_widget(imageForm.file, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(imageForm.file) }}
+                </div>
+
+                {% if imageForm.position is defined %}
+                    <div class="col-md-4 mb-2">
+                        {{ form_label(imageForm.position, 'Volgorde') }}
+                        {{ form_widget(imageForm.position, {'attr': {'class': 'form-control', 'placeholder': '0'}}) }}
+                        {{ form_errors(imageForm.position) }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="button" class="btn btn-sm btn-outline-danger mt-2 js-remove-image">
+                Verwijder afbeelding
+            </button>
+        </div>
+    {% endfor %}
+</div>
+
+<button type="button" class="btn btn-sm btn-outline-primary mt-2" id="add-image-button">
+    Afbeelding toevoegen
+</button>
+
+<hr>
+
+{# JS voor dynamisch toevoegen/verwijderen van afbeeldingen #}
+<script>
+    (function() {
+        const collectionHolder = document.getElementById('room-images-collection');
+        const addButton = document.getElementById('add-image-button');
+
+        if (!collectionHolder || !addButton) return;
+
+        let index = collectionHolder.querySelectorAll('.image-item').length;
+
+        addButton.addEventListener('click', function () {
+            const prototype = collectionHolder.dataset.prototype;
+            if (!prototype) return;
+
+            const newFormHtml = prototype.replace(/__name__/g, index);
+            index++;
+
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('image-item', 'border', 'rounded', 'p-3', 'mb-2');
+            wrapper.innerHTML =
+                newFormHtml +
+                '<button type="button" class="btn btn-sm btn-outline-danger mt-2 js-remove-image">Verwijder afbeelding</button>';
+
+            collectionHolder.appendChild(wrapper);
+        });
+
+        collectionHolder.addEventListener('click', function (event) {
+            if (event.target.classList.contains('js-remove-image')) {
+                const item = event.target.closest('.image-item');
+                if (item) item.remove();
+            }
+        });
+    })();
+</script>

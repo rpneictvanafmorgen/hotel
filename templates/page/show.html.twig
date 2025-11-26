@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pagina {{ page.title }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Pagina: {{ page.title }}</h1>
+
+    <table class="table">
+        <tbody>
+        <tr>
+            <th scope="row">Id</th>
+            <td>{{ page.id }}</td>
+        </tr>
+        <tr>
+            <th scope="row">Titel</th>
+            <td>{{ page.title }}</td>
+        </tr>
+        <tr>
+            <th scope="row">Slug</th>
+            <td>{{ page.slug }}</td>
+        </tr>
+        <tr>
+            <th scope="row">Gepubliceerd</th>
+            <td>{{ page.isPublished ? 'Ja' : 'Nee' }}</td>
+        </tr>
+        <tr>
+            <th scope="row">In menu</th>
+            <td>{{ page.showInMenu ? 'Ja' : 'Nee' }}</td>
+        </tr>
+        <tr>
+            <th scope="row">Menu volgorde</th>
+            <td>{{ page.position ?? 'n.v.t.' }}</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2 class="h5 mt-4">Inhoud</h2>
+    <div class="border rounded p-3">
+        {{ page.content|raw }}
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <form method="get"
+              action="{{ path('page_edit', { id: page.id }) }}"
+              class="d-inline">
+            <button class="btn btn-sm btn-primary">
+                Bewerken
+            </button>
+        </form>
+
+        {{ include('page/_delete_form.html.twig', { page: page }) }}
+
+        <a href="{{ path('page_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% set isAdmin = app.user and 'ROLE_ADMIN' in app.user.roles %}
+{% set isUser  = app.user and 'ROLE_USER' in app.user.roles %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{{ isAdmin ? path('admin_index') : path('hotel_index') }}">
+            De Zonne Vallei
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Navigatie openen">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto">
+
+                {# ADMIN DASHBOARD #}
+                {% if isAdmin %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'admin' %} active{% endif %}"
+                           href="{{ path('admin_index') }}">
+                            Dashboard
+                        </a>
+                    </li>
+                {% endif %}
+
+                {# ADMIN BEHEER LINKS #}
+                {% if isAdmin %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'user' %} active{% endif %}"
+                           href="{{ path('user_index') }}">
+                            Gebruikers
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'room' %} active{% endif %}"
+                           href="{{ path('room_index') }}">
+                            Kamers
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'user_room' %} active{% endif %}"
+                           href="{{ path('user_room_index') }}">
+                            Reserveringen
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'page_' %} active{% endif %}"
+                           href="{{ path('page_index') }}">
+                            Pagina’s
+                        </a>
+                    </li>
+                {% endif %}
+
+                {# KAMERS — voor gasten én ingelogde gebruikers, niet admins #}
+                {% if not isAdmin %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') == 'hotel_index' %} active{% endif %}"
+                           href="{{ path('hotel_rooms') }}">
+                            Boeken
+                        </a>
+                    </li>
+                {% endif %}
+
+                {# MIJN RESERVERINGEN — alleen ingelogde gebruikers #}
+                {% if app.user and isUser and not isAdmin %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if app.request.get('_route') starts with 'hotel_reservations' %} active{% endif %}"
+                           href="{{ path('hotel_reservations') }}">
+                            Mijn reserveringen
+                        </a>
+                    </li>
+                {% endif %}
+
+                {# PUBLIEKE PAGINA'S UIT TWIG GLOBAL #}
+                {% for p in global_pages %}
+                    <li class="nav-item">
+                        <a class="nav-link
+                            {% if app.request.get('_route') == 'page_public_show'
+                               and app.request.get('slug') == p.slug %}
+                                active
+                            {% endif %}"
+                           href="{{ path('page_public_show', { slug: p.slug }) }}">
+                            {{ p.title }}
+                        </a>
+                    </li>
+                {% endfor %}
+
+            </ul>
+
+            <ul class="navbar-nav">
+
+                {% if app.user %}
+                    <li class="nav-item">
+                        <span class="navbar-text text-white me-3">
+                            Ingelogd als {{ app.user.email }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="{{ path('logout') }}">Uitloggen</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item me-2">
+                        <a class="btn btn-outline-light btn-sm" href="{{ path('login') }}">Inloggen</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm" href="{{ path('register') }}">Registreren</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+        </div>
+    </div>
+</nav>

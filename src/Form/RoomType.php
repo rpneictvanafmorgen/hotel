@@ -1,38 +1,29 @@
 <?php
+
 namespace App\Form;
 
 use App\Entity\Room;
 use Symfony\Component\Form\AbstractType;
-
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\String\Slugger\SluggerInterface;
 
-
-final class RoomType extends AbstractType
+class RoomType extends AbstractType
 {
-    public function __construct(
-        private readonly SluggerInterface $slugger,
-    ) {
-    }
-
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name', null, [
-                'attr' => ['autofocus' => true],
-                'label' => 'naam',
+            ->add('name')
+            ->add('price')
+            ->add('images', CollectionType::class, [
+                'entry_type' => RoomImageType::class,
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
+                'required' => false,
+                'prototype' => true,
+                'label' => false,
             ])
-
-            ->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
-                /** @var Room $room */
-                $room = $event->getData();
-                if ($room->getName() !== null) {
-                   // do stuff to use event listener
-                }
-            })
         ;
     }
 

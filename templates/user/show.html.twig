@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gebruiker
+	{{ user.email }}
+{% endblock %}
+
+{% block body %}
+	<h1 class="mb-4">Gebruiker:
+		{{ user.email }}</h1>
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th scope="row">Id</th>
+				<td>{{ user.id }}</td>
+			</tr>
+			<tr>
+				<th scope="row">E-mailadres</th>
+				<td>{{ user.email }}</td>
+			</tr>
+			<tr>
+				<th scope="row">Rollen</th>
+				<td>
+					{% if user.roles is iterable %}
+						{{ user.roles|join(', ') }}
+					{% else %}
+						<span class="text-muted">n.v.t.</span>
+					{% endif %}
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<div class="d-flex gap-2 mt-4">
+		<form method="get" action="{{ path('user_edit', { id: user.id }) }}" class="d-inline">
+			<button class="btn btn-sm btn-primary">
+				Bewerken
+			</button>
+		</form>
+
+		{{ include('user/_delete_form.html.twig', { user: user }) }}
+
+		<a href="{{ path('user_index') }}" class="btn btn-sm btn-secondary ms-auto">
+			Terug naar overzicht
+		</a>
+	</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kamer bewerken{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Kamer bewerken</h1>
+
+    {{ form_start(form, { attr: { id: 'room_edit_form' } }) }}
+        {% include 'room/_form.html.twig' with { form: form } %}
+        {{ form_rest(form) }}
+    {{ form_end(form, { render_rest: false }) }}
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit"
+                class="btn btn-sm btn-primary"
+                form="room_edit_form">
+            Bijwerken
+        </button>
+
+        {{ include('room/_delete_form.html.twig', { room: room }) }}
+
+        <a href="{{ path('room_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+{% endblock %}

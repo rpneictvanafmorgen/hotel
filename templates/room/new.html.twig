@@ -1,0 +1,23 @@
+{# templates/room/new.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Nieuwe kamer{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Nieuwe kamer aanmaken</h1>
+
+    {{ form_start(form, { attr: { id: 'room_new_form' } }) }}
+        {% include 'room/_form.html.twig' with { form: form } %}
+        {{ form_rest(form) }}
+    {{ form_end(form, { render_rest: false }) }}
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-success" form="room_new_form">
+            Aanmaken
+        </button>
+
+        <a href="{{ path('room_index') }}" class="btn btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+{% endblock %}

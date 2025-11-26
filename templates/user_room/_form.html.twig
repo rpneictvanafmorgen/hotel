@@ -1,0 +1,33 @@
+{# templates/user_room/_form.html.twig #}
+
+{{ form_start(form) }}
+
+    <div class="mb-3">
+        {{ form_label(form.user, 'Gebruiker') }}
+        {{ form_widget(form.user, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.user) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.room, 'Kamer') }}
+        {{ form_widget(form.room, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.room) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.startAt, 'Aankomst (datum en tijd)') }}
+        {{ form_widget(form.startAt, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.startAt) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.endAt, 'Vertrek (datum en tijd)') }}
+        {{ form_widget(form.endAt, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.endAt) }}
+    </div>
+
+    <button class="btn btn-primary">
+        {{ button_label|default('Opslaan') }}
+    </button>
+
+{{ form_end(form) }}

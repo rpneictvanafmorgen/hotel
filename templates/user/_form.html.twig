@@ -1,0 +1,23 @@
+{# templates/user/_form.html.twig #}
+
+<div class="mb-3">
+    {{ form_label(form.email, 'E-mailadres') }}
+    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+    {{ form_errors(form.email) }}
+</div>
+
+{% if form.roles is defined %}
+    <div class="mb-3">
+        {{ form_label(form.roles, 'Rollen') }}
+        {{ form_widget(form.roles, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.roles) }}
+    </div>
+{% endif %}
+
+{% if form.password is defined %}
+    <div class="mb-3">
+        {{ form_label(form.password, 'Wachtwoord') }}
+        {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.password) }}
+    </div>
+{% endif %}

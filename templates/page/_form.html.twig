@@ -1,0 +1,40 @@
+<div class="mb-3">
+	{{ form_label(form.title, 'Titel') }}
+	{{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+	{{ form_errors(form.title) }}
+</div>
+
+<div class="mb-3">
+	{{ form_label(form.slug, 'Slug (URL)') }}
+	{{ form_widget(form.slug, {'attr': {'class': 'form-control'}}) }}
+	{{ form_errors(form.slug) }}
+</div>
+
+<div class="mb-3">
+	{{ form_label(form.content, 'Inhoud') }}
+	{{ form_widget(form.content, {
+        attr: {
+            class: (form.content.vars.attr.class|default('') ~ ' wysiwyg')|trim,
+            rows: 10
+        }
+    }) }}
+	{{ form_errors(form.content) }}
+</div>
+
+<div class="form-check mb-2">
+	{{ form_widget(form.isPublished, {'attr': {'class': 'form-check-input'}}) }}
+	{{ form_label(form.isPublished, 'Gepubliceerd', {'label_attr': {'class': 'form-check-label'}}) }}
+	{{ form_errors(form.isPublished) }}
+</div>
+
+<div class="form-check mb-3">
+	{{ form_widget(form.showInMenu, {'attr': {'class': 'form-check-input'}}) }}
+	{{ form_label(form.showInMenu, 'Tonen in menu', {'label_attr': {'class': 'form-check-label'}}) }}
+	{{ form_errors(form.showInMenu) }}
+</div>
+
+<div class="mb-3">
+	{{ form_label(form.position, 'Menu volgorde') }}
+	{{ form_widget(form.position, {'attr': {'class': 'form-control'}}) }}
+	{{ form_errors(form.position) }}
+</div>

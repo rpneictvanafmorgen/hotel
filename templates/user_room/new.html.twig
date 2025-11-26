@@ -1,0 +1,14 @@
+{# templates/user_room/new.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Nieuwe reservering{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Nieuwe reservering aanmaken</h1>
+
+    {{ include('user_room/_form.html.twig', { form: form, button_label: 'Aanmaken' }) }}
+
+    <a href="{{ path('user_room_index') }}" class="btn btn-secondary mt-3">
+        Terug naar overzicht
+    </a>
+{% endblock %}

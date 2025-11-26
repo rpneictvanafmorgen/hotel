@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reservering
+	{{ user_room.id }}
+{% endblock %}
+
+{% block body %}
+	<h1 class="mb-4">Reservering #{{ user_room.id }}</h1>
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th scope="row">Id</th>
+				<td>{{ user_room.id }}</td>
+			</tr>
+			<tr>
+				<th scope="row">Gast</th>
+				<td>{{ user_room.user ? user_room.user.email : 'onbekend' }}</td>
+			</tr>
+			<tr>
+				<th scope="row">Kamer</th>
+				<td>{{ user_room.room ? user_room.room.name : 'onbekend' }}</td>
+			</tr>
+			<tr>
+				<th scope="row">Check-in</th>
+				<td>
+					{% if user_room.startAt %}
+						{{ user_room.startAt|date('Y-m-d H:i') }}
+					{% else %}
+						<span class="text-muted">n.v.t.</span>
+					{% endif %}
+				</td>
+			</tr>
+			<tr>
+				<th scope="row">Check-out</th>
+				<td>
+					{% if user_room.endAt %}
+						{{ user_room.endAt|date('Y-m-d H:i') }}
+					{% else %}
+						<span class="text-muted">n.v.t.</span>
+					{% endif %}
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<div class="d-flex gap-2 mt-4">
+		<form method="get" action="{{ path('user_room_edit', { id: user_room.id }) }}" class="d-inline">
+			<button class="btn btn-sm btn-primary">
+				Bewerken
+			</button>
+		</form>
+
+		{{ include('user_room/_delete_form.html.twig', { user_room: user_room }) }}
+
+		<a href="{{ path('user_room_index') }}" class="btn btn-sm btn-secondary ms-auto">
+			Terug naar overzicht
+		</a>
+	</div>
+
+{% endblock %}

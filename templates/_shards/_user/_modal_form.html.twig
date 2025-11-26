@@ -1,0 +1,17 @@
+<div class="modal fade" id="newUserModal" tabindex="-1" aria-labelledby="newUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="newUserFormContainer">
+                {% include 'forms/user/new.html.twig' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block javascripts %}
+    <script type="module" src="{{ asset('js/_shards/_user/user-modal.js') }}"></script>
+{% endblock %}

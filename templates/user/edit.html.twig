@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gebruiker bewerken{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Gebruiker bewerken</h1>
+
+    {{ form_start(form, { attr: { id: 'user_edit_form' } }) }}
+        {% include 'user/_form.html.twig' with { form: form, button_label: 'Bijwerken' } %}
+        {{ form_rest(form) }}
+    {{ form_end(form, { render_rest: false }) }}
+
+    <div class="d-flex gap-2 mt-4">
+
+        {# Update button submits the form above #}
+        <button type="submit"
+                form="user_edit_form"
+                class="btn btn-sm btn-primary">
+            Bijwerken
+        </button>
+
+        {# Delete button #}
+        {{ include('user/_delete_form.html.twig', { user: user }) }}
+
+        {# Back to list #}
+        <a href="{{ path('user_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+
+{% endblock %}

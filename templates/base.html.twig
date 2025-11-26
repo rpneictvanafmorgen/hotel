@@ -1,20 +1,42 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"> {% block stylesheets %}{% endblock %}
+		{% block javascripts %}
+			{# TinyMCE via CDN #}
+			<script src="https://cdn.tiny.cloud/1/jbpup553i4e2ad7sgivsrpcgw9mtf5ay0hh9p166jv9uuptm/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block main %}
-        {% endblock %}      
-        {% block sidebar %}
-        {% endblock %}
-    </body>
-</html>
+			<script>
+				document.addEventListener('DOMContentLoaded', function () {
+if (document.querySelector('textarea.wysiwyg')) {
+tinymce.init({
+selector: 'textarea.wysiwyg',
+language: 'nl', // Nederlandse UI
+height: 400,
+menubar: false,
+plugins: 'link lists table code',
+toolbar: 'undo redo | styles | bold italic underline | ' + 'alignleft aligncenter alignright | bullist numlist | ' + 'link table | code',
+branding: false
+});
+}
+});
+			</script>
+
+		{% endblock %}
+	</head>
+	<body>
+
+		{# Include the shared header #}
+		{% include 'layout/header.html.twig' %}
+
+		<div class="container mt-4"> {% block body %}{% endblock %}
+			</div>
+
+			<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+		</body>
+	</html>

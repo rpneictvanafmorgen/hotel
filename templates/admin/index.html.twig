@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hotel dashboard{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Hotel dashboard</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Gebruikers</h5>
+                    <p class="card-text display-6">{{ user_count }}</p>
+                    <a href="{{ path('user_index') }}" class="btn btn-primary">
+                        Beheer gebruikers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Kamers</h5>
+                    <p class="card-text display-6">{{ room_count }}</p>
+                    <a href="{{ path('room_index') }}" class="btn btn-primary">
+                        Beheer kamers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Reserveringen</h5>
+                    <p class="card-text display-6">{{ reservation_count }}</p>
+                    <a href="{{ path('user_room_index') }}" class="btn btn-primary">
+                        Beheer reserveringen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Laatste reserveringen</h2>
+
+    {% if latest_reservations is not empty %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Gast</th>
+                <th>Kamer</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th style="width: 260px;">Acties</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user_room in latest_reservations %}
+                <tr>
+                    <td>{{ user_room.id }}</td>
+                    <td>{{ user_room.user ? user_room.user.email : 'onbekend' }}</td>
+                    <td>{{ user_room.room ? user_room.room.name : 'onbekend' }}</td>
+                    <td>{{ user_room.startAt ? user_room.startAt|date('Y-m-d H:i') : 'n.v.t.' }}</td>
+                    <td>{{ user_room.endAt ? user_room.endAt|date('Y-m-d H:i') : 'n.v.t.' }}</td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+                            <form method="get"
+                                  action="{{ path('user_room_show', {id: user_room.id}) }}"
+                                  class="d-inline">
+                                <button class="btn btn-sm btn-secondary">Bekijken</button>
+                            </form>
+
+                            <form method="get"
+                                  action="{{ path('user_room_edit', {id: user_room.id}) }}"
+                                  class="d-inline">
+                                <button class="btn btn-sm btn-primary">Bewerken</button>
+                            </form>
+
+                            {{ include('user_room/_delete_form.html.twig', { user_room: user_room }) }}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nog geen reserveringen.</p>
+    {% endif %}
+{% endblock %}

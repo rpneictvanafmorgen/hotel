@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Beschikbare kamers{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Beschikbare kamers</h1>
+
+    {# hier komt je bestaande kamers-overzicht (de versie die je al had) #}
+
+    {{ include('hotel/_rooms_list.html.twig') }}
+{% endblock %}

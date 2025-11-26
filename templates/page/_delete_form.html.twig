@@ -1,0 +1,8 @@
+<form method="post"
+      action="{{ path('page_delete', {'id': page.id}) }}"
+      onsubmit="return confirm('Weet je zeker dat je deze pagina wilt verwijderen?');"
+      class="d-inline"
+>
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ page.id) }}">
+    <button class="btn btn-sm btn-danger">Verwijderen</button>
+</form>

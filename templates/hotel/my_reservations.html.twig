@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mijn reseveringen{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Mijn reseveringen</h1>
+
+    {% if user_rooms is not empty %}
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user_room in user_rooms %}
+                <tr>
+                    <td>{{ user_room.room.name }}</td>
+                    <td>{{ user_room.startAt|date('Y-m-d') }}</td>
+                    <td>{{ user_room.endAt|date('Y-m-d') }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>U heeft nog geen reserveringen.</p>
+    {% endif %}
+
+    <a href="{{ path('hotel_rooms') }}" class="btn btn-link">
+        &larr; Terug naar overzicht
+    </a>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+	<h1>Reseveringen</h1>
+
+	<a href="{{ path('user_room_new') }}" class="btn btn-primary mb-3">Nieuwe Reservering</a>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Gast</th>
+				<th>Kamer</th>
+				<th>Check-in</th>
+				<th>Check-out</th>
+				<th>Acties</th>
+			</tr>
+		</thead>
+
+		<tbody>
+			{% for r in user_rooms %}
+				<tr>
+					<td>{{ r.id }}</td>
+					<td>{{ r.user.email }}</td>
+					<td>{{ r.room.name }}</td>
+					<td>{{ r.startAt|date('Y-m-d H:i') }}</td>
+					<td>{{ r.endAt|date('Y-m-d H:i') }}</td>
+					<td>
+						<div class="d-flex gap-2">
+							<form method="get" action="{{ path('user_room_show', {id: r.id}) }}" class="d-inline">
+								<button class="btn btn-sm btn-secondary">
+									Bekijken
+								</button>
+							</form>
+
+							<form method="get" action="{{ path('user_room_edit', {id: r.id}) }}" class="d-inline">
+								<button class="btn btn-sm btn-primary">
+									Bewerken
+								</button>
+							</form>
+
+							{{ include('user_room/_delete_form.html.twig', { user_room: r }) }}
+						</div>
+					</td>
+
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+{% endblock %}
