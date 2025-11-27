@@ -10,17 +10,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-
-use Mailtrap\MailtrapClient;
-use Mailtrap\Mime\MailtrapEmail;
-use Mailtrap\Helper\ResponseHelper;
-use Symfony\Component\Mime\Address;
-use Symfony\Component\Mailer\Transport\TransportInterface;
-
 
 class HotelController extends AbstractController
 {
@@ -111,70 +105,7 @@ class HotelController extends AbstractController
         }
 
         return new JsonResponse(['roomIds' => $availableIds]);
-    }
-
-    // #[Route('/room/{id}', name: 'hotel_room_show', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    // public function roomShow(
-    //     Room $room,
-    //     Request $request,
-    //     EntityManagerInterface $em,
-    //     UserRoomRepository $userRoomRepository
-    // ): Response {
-    //     $errors = [];
-
-    //     if ($request->isMethod('POST')) {
-
-    //         if (!$this->getUser()) {
-    //             $this->addFlash('danger', 'Je moet ingelogd zijn om een kamer te reserveren.');
-    //             return $this->redirectToRoute('login');
-    //         }
-
-    //         if (!$this->isCsrfTokenValid('book_room_' . $room->getId(), $request->request->get('_token'))) {
-    //             $errors[] = 'Ongeldige formulierbeveiliging. Probeer het opnieuw.';
-    //         } else {
-    //             $startAtRaw = $request->request->get('start_date');
-    //             $endAtRaw = $request->request->get('end_date');
-
-    //             $startAt = \DateTimeImmutable::createFromFormat('Y-m-d', $startAtRaw ?: '');
-    //             $endAt = \DateTimeImmutable::createFromFormat('Y-m-d', $endAtRaw ?: '');
-
-    //             if (!$startAt || !$endAt) {
-    //                 $errors[] = 'Vul geldige datums in.';
-    //             } elseif ($endAt <= $startAt) {
-    //                 $errors[] = 'De vertrekdatum moet na de aankomstdatum liggen.';
-    //             }
-
-    //             if (
-    //                 !$errors && $userRoomRepository->isRoomReserved(
-    //                     $room->getId(),
-    //                     $startAt,
-    //                     $endAt
-    //                 )
-    //             ) {
-    //                 $errors[] = 'Deze kamer is in deze periode al gereserveerd.';
-    //             }
-
-    //             if (!$errors) {
-    //                 $reservation = new UserRoom();
-    //                 $reservation->setRoom($room);
-    //                 $reservation->setUser($this->getUser());
-    //                 $reservation->setStartAt($startAt);
-    //                 $reservation->setEndAt($endAt);
-
-    //                 $em->persist($reservation);
-    //                 $em->flush();
-
-    //                 $this->addFlash('success', 'Je reservering is succesvol aangemaakt!');
-    //                 return $this->redirectToRoute('hotel_reservations');
-    //             }
-    //         }
-    //     }
-
-    //     return $this->render('hotel/room_show.html.twig', [
-    //         'room' => $room,
-    //         'errors' => $errors,
-    //     ]);
-    // }
+    }   
 
     #[Route('/room/{id}', name: 'hotel_room_show', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
     public function roomShow(

@@ -1,0 +1,91 @@
+/* -------------------------------------------
+   Global Color Theme for Hotel De Zonne Vallei
+   ------------------------------------------- */
+
+/* Titles / captions */
+h1, h2, h3, h4, h5, h6 {
+    color: #B5925C !important;
+}
+
+/* Buttons */
+.btn,
+button,
+input[type="submit"] {
+    background-color: #F9F58B !important;
+    border-color: #F9F58B !important;
+    color: #000000 !important;
+}
+
+/* Button hover */
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+    background-color: #e8e37d !important;
+    border-color: #e8e37d !important;
+    color: #000000 !important;
+}
+
+/* Outline buttons (login/logout) */
+.btn-outline-light {
+    border-color: #F9F58B !important;
+    color: #F9F58B !important;
+}
+
+.btn-outline-light:hover {
+    background-color: #F9F58B !important;
+    color: #000000 !important;
+}
+
+/* -------------------------------------------
+   Checkbox Styling
+   ------------------------------------------- */
+
+input[type="checkbox"] {
+    /* Remove native look (safe for modern browsers) */
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid #F9F58B;
+    border-radius: 4px;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+/* On checked: fill with brand color */
+input[type="checkbox"]:checked {
+    background-color: #F9F58B;
+    border-color: #F9F58B;
+}
+
+/* Checkmark */
+input[type="checkbox"]:checked::after {
+    content: "";
+    width: 0.55em;
+    height: 0.55em;
+    transform: scale(1);
+    background-color: #000000; /* checkmark color */
+    mask-image: url("data:image/svg+xml;utf8,<svg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><polyline points='20,55 40,75 80,30' stroke='black' stroke-width='15' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+
+/* -------------------------------------------
+   AUTH BUTTONS (override global theme)
+   ------------------------------------------- */
+
+.btn-auth {
+    background-color: transparent !important;
+    border: 1px solid #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+
+/* Hover */
+.btn-auth:hover {
+    background-color: #FFFFFF !important;
+    color: #B5925C !important;
+}
