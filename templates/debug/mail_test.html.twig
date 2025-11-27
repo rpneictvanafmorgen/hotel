@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mail Tester
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-4">
+
+		<h1 class="mb-4">Mail Tester (alleen in development)</h1>
+
+		{% if sent %}
+			<div class="alert alert-success">✓ Testmail is verzonden!</div>
+		{% endif %}
+
+		{% if error %}
+			<div class="alert alert-danger">
+				<strong>Fout bij verzenden:</strong><br>
+				{{ error }}
+			</div>
+		{% endif %}
+
+		<form method="post" class="card p-4 shadow-sm">
+
+			<div class="mb-3">
+				<label class="form-label">Ontvanger (email)</label>
+				<input type="email" name="to" class="form-control" required placeholder="jij@example.com">
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Onderwerp</label>
+				<input type="text" name="subject" class="form-control" required value="Testmail van De Zonne Vallei">
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Bericht</label>
+				<textarea name="message" class="form-control" rows="6" required>
+					Dit is een testmail verzonden vanuit de lokale ontwikkelomgeving.
+				</textarea>
+			</div>
+
+			<button class="btn btn-primary">Verstuur testmail</button>
+
+		</form>
+
+	</div>
+{% endblock %}

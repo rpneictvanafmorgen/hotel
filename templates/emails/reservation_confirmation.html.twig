@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Bevestiging van uw reservering</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #333;">
+    <h2>Bevestiging van uw reservering</h2>
+
+    <p>Beste {{ user.email }},</p>
+
+    <p>Hartelijk dank voor uw reservering bij <strong>Hotel De Zonne Vallei</strong>.</p>
+
+    <p>
+        Hieronder vindt u een overzicht van uw reservering:
+    </p>
+
+    <ul>
+        <li><strong>Kamer:</strong> {{ room.name }}</li>
+        <li><strong>Aankomst:</strong> {{ reservation.startAt|date('d-m-Y') }}</li>
+        <li><strong>Vertrek:</strong> {{ reservation.endAt|date('d-m-Y') }}</li>
+    </ul>
+
+    <p>
+        We kijken ernaar uit om u te verwelkomen in ons hotel.<br>
+        Met vriendelijke groet,<br>
+        <strong>Hotel De Zonne Vallei</strong>
+    </p>
+</body>
+</html>

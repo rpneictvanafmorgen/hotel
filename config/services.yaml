@@ -24,3 +24,6 @@ services:
         arguments:
             $pageRepository: '@App\Repository\PageRepository'
         tags: ['twig.extension']
+    Mailtrap\Bridge\Transport\MailtrapSdkTransportFactory:
+        tags:
+            - { name: 'mailer.transport_factory' }

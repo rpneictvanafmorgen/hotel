@@ -48,30 +48,6 @@ class RoomController extends AbstractController
         ]);
     }
 
-    // #[Route('/room/new', name: 'room_new', methods: ['GET', 'POST'])]
-    // public function new(Request $request, EntityManagerInterface $em): Response
-    // {
-    //     $room = new Room();
-    //     $form = $this->createForm(RoomType::class, $room);
-    //     $form->handleRequest($request);
-
-    //     if ($form->isSubmitted() && $form->isValid()) {
-
-    //         // Handle images
-    //         $this->handleImagesUpload($form, $room);
-
-    //         $em->persist($room);
-    //         $em->flush();
-
-    //         return $this->redirectToRoute('room_index');
-    //     }
-
-    //     return $this->render('room/new.html.twig', [
-    //         'room' => $room,
-    //         'form' => $form,
-    //     ]);
-    // }
-
     #[Route(
         '/room/{id}',
         name: 'room_show',
@@ -84,33 +60,6 @@ class RoomController extends AbstractController
             'room' => $room,
         ]);
     }
-
-    // #[Route(
-    //     '/room/{id}/edit',
-    //     name: 'room_edit',
-    //     requirements: ['id' => '\d+'],
-    //     methods: ['GET', 'POST']
-    // )]
-    // public function edit(Request $request, Room $room, EntityManagerInterface $em): Response
-    // {
-    //     $form = $this->createForm(RoomType::class, $room);
-    //     $form->handleRequest($request);
-
-    //     if ($form->isSubmitted() && $form->isValid()) {
-
-    //         // Handle images
-    //         $this->handleImagesUpload($form, $room);
-
-    //         $em->flush();
-
-    //         return $this->redirectToRoute('room_index');
-    //     }
-
-    //     return $this->render('room/edit.html.twig', [
-    //         'room' => $room,
-    //         'form' => $form,
-    //     ]);
-    // }
 
     #[Route(
         '/room/{id}/edit',
@@ -155,34 +104,6 @@ class RoomController extends AbstractController
 
         return $this->redirectToRoute('room_index', [], Response::HTTP_SEE_OTHER);
     }
-
-    // private function handleImagesUpload($form, Room $room): void
-    // {
-    //     /** @var \Symfony\Component\Form\FormInterface $imagesForm */
-    //     $imagesForm = $form->get('images');
-
-    //     /** @var RoomImage $image */
-    //     foreach ($imagesForm->getData() as $image) {
-    //         /** @var UploadedFile|null $uploadedFile */
-    //         $uploadedFile = $imagesForm->get((string) array_search($image, $imagesForm->getData(), true))->get('file')->getData();
-
-    //         if ($uploadedFile instanceof UploadedFile) {
-    //             // Decide upload directory
-    //             $uploadDir = $this->getParameter('kernel.project_dir') . '/public/uploads/rooms';
-
-    //             if (!is_dir($uploadDir)) {
-    //                 mkdir($uploadDir, 0777, true);
-    //             }
-
-    //             $newFilename = uniqid('room_', true) . '.' . $uploadedFile->guessExtension();
-    //             $uploadedFile->move($uploadDir, $newFilename);
-
-    //             $image->setFilename($newFilename);
-    //             $image->setRoom($room);
-    //             $room->addImage($image);
-    //         }
-    //     }
-    // }
 
     private function handleImagesUpload($form, Room $room): void
     {
