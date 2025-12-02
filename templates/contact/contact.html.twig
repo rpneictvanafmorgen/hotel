@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4 text-center">Neem contact met ons op</h1>
+
+    <div class="container" style="max-width: 650px;">
+
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+            {{ form_label(form.name) }}
+            {{ form_widget(form.name, { attr: { class: 'form-control' } }) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.email) }}
+            {{ form_widget(form.email, { attr: { class: 'form-control' } }) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.subject) }}
+            {{ form_widget(form.subject, { attr: { class: 'form-control' } }) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.message) }}
+            {{ form_widget(form.message, { attr: { class: 'form-control' } }) }}
+        </div>
+
+        <button class="btn btn-primary w-100">
+            Versturen
+        </button>
+
+        {{ form_end(form) }}
+
+    </div>
+{% endblock %}

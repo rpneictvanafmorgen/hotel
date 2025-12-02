@@ -1,11 +1,8 @@
 {% set isAdmin = app.user and 'ROLE_ADMIN' in app.user.roles %}
 {% set isUser  = app.user and 'ROLE_USER' in app.user.roles %}
 
-<nav class="navbar navbar-expand-lg mb-4"
-     style="background-color: #B5925C;">
+<nav class="navbar navbar-expand-lg mb-4" style="background-color: #B5925C;">
     <div class="container-fluid">
-
-        {# 🔥 REMOVED THE BRAND TEXT HERE #}
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
@@ -13,10 +10,10 @@
             <span class="navbar-toggler-icon" style="filter: brightness(0) invert(1);"></span>
         </button>
 
-        <div class="collapse navbar-collapse justify-content-center text-center"
-             id="navbarNav">
+        <div class="collapse navbar-collapse justify-content-center text-center" id="navbarNav">
 
-            <ul class="navbar-nav">
+            {# ------------------------- CENTER NAVIGATION ------------------------- #}
+            <ul class="navbar-nav mx-auto">
 
                 {# ALWAYS SHOW HOME #}
                 <li class="nav-item">
@@ -27,8 +24,10 @@
                     </a>
                 </li>
 
-                {# ADMIN DASHBOARD #}
+
+                {# ------------------------- ADMIN MENU ------------------------- #}
                 {% if isAdmin %}
+
                     <li class="nav-item">
                         <a class="nav-link{% if app.request.get('_route') starts with 'admin' %} active{% endif %}"
                            style="color: #FFFFFF;"
@@ -36,10 +35,7 @@
                             Dashboard
                         </a>
                     </li>
-                {% endif %}
 
-                {# ADMIN LINKS #}
-                {% if isAdmin %}
                     <li class="nav-item">
                         <a class="nav-link{% if app.request.get('_route') starts with 'user' %} active{% endif %}"
                            style="color: #FFFFFF;"
@@ -71,10 +67,13 @@
                             Pagina’s
                         </a>
                     </li>
+
                 {% endif %}
 
-                {# PUBLIC ROOMS LINK #}
+
+                {# ------------------------- USER/GUEST MENU ------------------------- #}
                 {% if not isAdmin %}
+
                     <li class="nav-item">
                         <a class="nav-link{% if app.request.get('_route') == 'hotel_rooms' %} active{% endif %}"
                            style="color: #FFFFFF;"
@@ -82,53 +81,74 @@
                             Boeken
                         </a>
                     </li>
-                {% endif %}
 
-                {# USER RESERVATIONS #}
-                {% if app.user and isUser and not isAdmin %}
+                    {# USER RESERVATIONS (only logged-in users, not admins) #}
+                    {% if app.user and isUser %}
+                        <li class="nav-item">
+                            <a class="nav-link{% if app.request.get('_route') starts with 'hotel_reservations' %} active{% endif %}"
+                               style="color: #FFFFFF;"
+                               href="{{ path('hotel_reservations') }}">
+                                Mijn reserveringen
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {# PUBLIC CMS PAGES #}
+                    {% for p in global_pages %}
+                        <li class="nav-item">
+                            <a class="nav-link
+                                {% if app.request.get('_route') == 'page_public_show'
+                                   and app.request.get('slug') == p.slug %}
+                                   active
+                                {% endif %}"
+                               style="color: #FFFFFF;"
+                               href="{{ path('page_public_show', { slug: p.slug }) }}">
+                                {{ p.title }}
+                            </a>
+                        </li>
+                    {% endfor %}
+
+                    {# CONTACT PAGE #}
                     <li class="nav-item">
-                        <a class="nav-link{% if app.request.get('_route') starts with 'hotel_reservations' %} active{% endif %}"
+                        <a class="nav-link{% if app.request.get('_route') == 'contact' %} active{% endif %}"
                            style="color: #FFFFFF;"
-                           href="{{ path('hotel_reservations') }}">
-                            Mijn reserveringen
+                           href="{{ path('contact') }}">
+                            Contact
                         </a>
                     </li>
-                {% endif %}
 
-                {# PUBLIC CMS PAGES #}
-                {% for p in global_pages %}
-                    <li class="nav-item">
-                        <a class="nav-link
-                            {% if app.request.get('_route') == 'page_public_show'
-                               and app.request.get('slug') == p.slug %}
-                               active
-                            {% endif %}"
-                           style="color: #FFFFFF;"
-                           href="{{ path('page_public_show', { slug: p.slug }) }}">
-                            {{ p.title }}
-                        </a>
-                    </li>
-                {% endfor %}
+                {% endif %}
 
             </ul>
 
+
+            {# ------------------------- AUTH AREA (RIGHT SIDE) ------------------------- #}
             <ul class="navbar-nav ms-4">
 
                 {% if app.user %}
-                    <li class="nav-item">
-                        <span class="navbar-text me-3" style="color: #FFFFFF;">
+
+                    <li class="nav-item me-3">
+                        <span class="navbar-text" style="color: #FFFFFF;">
                             Ingelogd als {{ app.user.email }}
                         </span>
                     </li>
-                    <li class="nav-item">
+
+                    <li class="nav-item ms-2">
                         <a class="btn btn-sm btn-auth" href="{{ path('logout') }}">Uitloggen</a>
                     </li>
+
                 {% else %}
+
                     <li class="nav-item me-2">
-                       <a class="btn btn-sm btn-auth" href="{{ path('login') }}">Inloggen</a>
+                        <a class="btn btn-sm btn-auth" href="{{ path('login') }}">Inloggen</a>
                     </li>
-                    <a class="btn btn-sm btn-auth" href="{{ path('register') }}">Registreren</a>
+
+                    <li class="nav-item">
+                        <a class="btn btn-sm btn-auth" href="{{ path('register') }}">Registreren</a>
+                    </li>
+
                 {% endif %}
+
             </ul>
 
         </div>
