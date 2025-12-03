@@ -1,47 +1,93 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Contact{% endblock %}
+{% block title %}Contact
+{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4 text-center">Neem contact met ons op</h1>
+	<h1 class="mb-4 text-center">Contact</h1>
 
-    <div class="container" style="max-width: 650px;">
+	<div class="container" style="max-width: 900px;">
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-success">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+		<div
+			class="row g-5">
 
-        {{ form_start(form) }}
+			{# ------------------ CONTACT INFO ------------------ #}
+			<div class="col-md-5">
 
-        <div class="mb-3">
-            {{ form_label(form.name) }}
-            {{ form_widget(form.name, { attr: { class: 'form-control' } }) }}
-        </div>
+				<h3 class="mb-3">Onze Gegevens</h3>
 
-        <div class="mb-3">
-            {{ form_label(form.email) }}
-            {{ form_widget(form.email, { attr: { class: 'form-control' } }) }}
-        </div>
+				<p>
+					<strong>Hotel De Zonne Vallei</strong><br>
+					Zonnegracht 12<br>
+					1811 AA Alkmaar<br>
+					Nederland
+				</p>
 
-        <div class="mb-3">
-            {{ form_label(form.subject) }}
-            {{ form_widget(form.subject, { attr: { class: 'form-control' } }) }}
-        </div>
+				<p class="mb-2">
+					<strong>Telefoon:</strong><br>
+					<a href="tel:+31072000000">072 – 000 0000</a>
+				</p>
 
-        <div class="mb-3">
-            {{ form_label(form.message) }}
-            {{ form_widget(form.message, { attr: { class: 'form-control' } }) }}
-        </div>
+				<p class="mb-4">
+					<strong>E-mail:</strong><br>
+					<a href="mailto:info@zonnevallei.nl">info@zonnevallei.nl</a>
+				</p>
 
-        <button class="btn btn-primary w-100">
-            Versturen
-        </button>
+				<h4 class="mb-2">Locatie</h4>
 
-        {{ form_end(form) }}
+				<div class="ratio ratio-4x3 rounded shadow-sm">
+					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2435.44883058898!2d4.748!3d52.632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47cf57e4a1234567%3A0xabcd1234abcd5678!2sAlkmaar!5e0!3m2!1snl!2snl!4v000000000" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				</div>
 
-    </div>
+			</div>
+
+			{# ------------------ CONTACT FORM ------------------ #}
+			<div class="col-md-7">
+
+				<h3 class="mb-3">Stuur ons een bericht</h3>
+
+				{{ form_start(form) }}
+
+				<div class="mb-3">
+					{{ form_label(form.name) }}
+					{{ form_widget(form.name, { 'attr': {'class': 'form-control'} }) }}
+					{{ form_errors(form.name) }}
+				</div>
+
+				<div class="mb-3">
+					{{ form_label(form.email) }}
+					{{ form_widget(form.email, { 'attr': {'class': 'form-control'} }) }}
+					{{ form_errors(form.email) }}
+				</div>
+
+				<div class="mb-3">
+					{{ form_label(form.subject) }}
+					{{ form_widget(form.subject, { 'attr': {'class': 'form-control'} }) }}
+					{{ form_errors(form.subject) }}
+				</div>
+
+				<div class="mb-3">
+					{{ form_label(form.message) }}
+					{{ form_widget(form.message, { 'attr': {'class': 'form-control', 'rows': 5} }) }}
+					{{ form_errors(form.message) }}
+				</div>
+
+				<div class="mb-3">
+					{{ form_label(form.captcha) }}
+					{{ form_widget(form.captcha, { 'attr': {'class': 'form-control'} }) }}
+					{{ form_errors(form.captcha) }}
+					{% if form.captcha.vars.help is defined and form.captcha.vars.help %}
+						<small class="form-text text-muted">{{ form.captcha.vars.help }}</small>
+					{% endif %}
+				</div>
+
+				<button type="submit" class="btn btn-primary">Versturen</button>
+
+				{{ form_end(form) }}
+
+			</div>
+
+		</div>
+
+	</div>
 {% endblock %}

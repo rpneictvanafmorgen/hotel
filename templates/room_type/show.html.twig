@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kamertype bekijken{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Kamertype bekijken</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ room_type.id }}</td>
+            </tr>
+            <tr>
+                <th>Naam</th>
+                <td>{{ room_type.name }}</td>
+            </tr>
+            <tr>
+                <th>Aantal gekoppelde kamers</th>
+                <td>{{ room_type.rooms|length }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex gap-2 mt-4">
+        <a href="{{ path('room_type_edit', { id: room_type.id }) }}"
+           class="btn btn-sm btn-primary">
+            Bewerken
+        </a>
+
+        {{ include('room_type/_delete_form.html.twig', { room_type: room_type }) }}
+
+        <a href="{{ path('room_type_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+{% endblock %}

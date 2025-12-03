@@ -6,6 +6,13 @@
     {{ form_errors(form.name) }}
 </div>
 
+{# ⭐ NEW: RoomType field added #}
+<div class="mb-3">
+    {{ form_label(form.roomType, 'Kamertype') }}
+    {{ form_widget(form.roomType, {'attr': {'class': 'form-select'}}) }}
+    {{ form_errors(form.roomType) }}
+</div>
+
 <div class="mb-3">
     {{ form_label(form.price, 'Prijs per nacht (€)') }}
     {{ form_widget(form.price, {'attr': {'class': 'form-control', 'placeholder': 'Bijv. 120'}}) }}
@@ -65,7 +72,6 @@
 
 <hr>
 
-{# JS voor dynamisch toevoegen/verwijderen van afbeeldingen #}
 <script>
     (function() {
         const collectionHolder = document.getElementById('room-images-collection');

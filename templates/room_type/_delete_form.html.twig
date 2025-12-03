@@ -1,0 +1,7 @@
+<form method="post"
+      action="{{ path('room_type_delete', { id: room_type.id }) }}"
+      class="d-inline"
+      onsubmit="return confirm('Weet je zeker dat je dit kamertype wilt verwijderen?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ room_type.id) }}">
+    <button class="btn btn-sm btn-danger">Verwijderen</button>
+</form>

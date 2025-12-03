@@ -6,6 +6,7 @@ use App\Repository\RoomRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\RoomType;
 
 #[ORM\Entity(repositoryClass: RoomRepository::class)]
 class Room
@@ -23,6 +24,10 @@ class Room
 
     #[ORM\OneToMany(mappedBy: 'room', targetEntity: UserRoom::class)]
     private Collection $userRooms;
+
+    #[ORM\ManyToOne(inversedBy: 'rooms')]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?RoomType $roomType = null;
 
     #[ORM\OneToMany(
         mappedBy: 'room',
@@ -100,6 +105,18 @@ class Room
                 $image->setRoom(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getRoomType(): ?RoomType
+    {
+        return $this->roomType;
+    }
+
+    public function setRoomType(?RoomType $roomType): static
+    {
+        $this->roomType = $roomType;
 
         return $this;
     }

@@ -1,137 +1,153 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Kamer
-	{{ room.name }}
-{% endblock %}
+{% block title %}Kamer {{ room.name }}{% endblock %}
 
 {% block body %}
-	<h1 class="mb-4">Kamer:
-		{{ room.name }}</h1>
+    <h1 class="mb-4">Kamer: {{ room.name }}</h1>
 
-	{# Flash messages #}
-	{% for label, messages in app.flashes %}
-		{% for message in messages %}
-			<div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
-				{{ message }}
-				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
-			</div>
-		{% endfor %}
-	{% endfor %}
+    {# Flash messages #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
 
-	{# Validatie fouten #}
-	{% if errors is not empty %}
-		<div class="alert alert-danger">
-			<ul class="mb-0">
-				{% for error in errors %}
-					<li>{{ error }}</li>
-				{% endfor %}
-			</ul>
-		</div>
-	{% endif %}
+    {# Validatie fouten #}
+    {% if errors is not empty %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
 
-	{# Bepaal coverfoto #}
-	{% set coverImage = null %}
-	{% set coverPosition = null %}
+    {# Bepaal coverfoto #}
+    {% set coverImage = null %}
+    {% set coverPosition = null %}
 
-	{% for image in room.images %}
-		{% if image.position is not null %}
-			{% if coverImage is null or image.position < coverPosition %}
-				{% set coverImage = image %}
-				{% set coverPosition = image.position %}
-			{% endif %}
-		{% endif %}
-	{% endfor %}
+    {% for image in room.images %}
+        {% if image.position is not null %}
+            {% if coverImage is null or image.position < coverPosition %}
+                {% set coverImage = image %}
+                {% set coverPosition = image.position %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
 
-	{% if coverImage is null and room.images|length > 0 %}
-		{% set coverImage = room.images|first %}
-	{% endif %}
+    {% if coverImage is null and room.images|length > 0 %}
+        {% set coverImage = room.images|first %}
+    {% endif %}
 
-	<div
-		class="row">
+    <div class="row">
 
-		{# LINKER KOLOM: AFBEELDINGEN + INFO #}
-		<div
-			class="col-md-6 mb-4">
+        {# LINKER KOLOM: AFBEELDINGEN + INFO #}
+        <div class="col-md-6 mb-4">
 
-			{# Coverfoto #}
-			{% if coverImage %}
-				<h5>Hoofdfoto</h5>
-				<div class="mb-3">
-					<img src="{{ asset('uploads/rooms/' ~ coverImage.filename) }}" alt="Hoofdfoto van {{ room.name }}" class="img-fluid rounded">
-				</div>
-			{% endif %}
+            {# Coverfoto #}
+            {% if coverImage %}
+                <h5>Hoofdfoto</h5>
+                <div class="mb-3">
+                    <img src="{{ asset('uploads/rooms/' ~ coverImage.filename) }}"
+                         alt="Hoofdfoto van {{ room.name }}"
+                         class="img-fluid rounded">
+                </div>
+            {% endif %}
 
-			{# Overige foto's #}
-			{% if room.images|length > 1 %}
-				<h6>Meer foto's</h6>
-				<div class="row mb-3">
-					{% for image in room.images %}
-						{% if not (coverImage and image.id == coverImage.id) %}
-							<div class="col-6 mb-3">
-								<img src="{{ asset('uploads/rooms/' ~ image.filename) }}" alt="Foto van {{ room.name }}" class="img-fluid rounded" style="max-height: 140px;">
-							</div>
-						{% endif %}
-					{% endfor %}
-				</div>
-			{% elseif room.images|length == 0 %}
-				<p>
-					<em>Geen afbeeldingen beschikbaar voor deze kamer.</em>
-				</p>
-			{% endif %}
+            {# Overige foto's #}
+            {% if room.images|length > 1 %}
+                <h6>Meer foto's</h6>
+                <div class="row mb-3">
+                    {% for image in room.images %}
+                        {% if not (coverImage and image.id == coverImage.id) %}
+                            <div class="col-6 mb-3">
+                                <img src="{{ asset('uploads/rooms/' ~ image.filename) }}"
+                                     alt="Foto van {{ room.name }}"
+                                     class="img-fluid rounded"
+                                     style="max-height: 140px;">
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% elseif room.images|length == 0 %}
+                <p><em>Geen afbeeldingen beschikbaar voor deze kamer.</em></p>
+            {% endif %}
 
-			{# Kamerinfo #}
-			<div class="card">
-				<div class="card-body">
-					<h5 class="card-title">Kamerinformatie</h5>
-					<p class="card-text">
-						<strong>Naam:</strong>
-						{{ room.name }}<br>
-					</p>
-				</div>
-			</div>
-		</div>
+            {# Kamerinfo #}
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Kamerinformatie</h5>
 
-		{# RECHTER KOLOM: RESERVERINGSFORMULIER #}
-		<div class="col-md-6 mb-4">
-			<div class="card">
-				<div class="card-body">
+                    <p class="card-text">
+                        <strong>Naam:</strong> {{ room.name }}<br>
 
-					<h5 class="card-title">Boek deze kamer</h5>
+                        {# ⭐ NEW: RoomType #}
+                        <strong>Type:</strong>
+                        {% if room.roomType %}
+                            {{ room.roomType.name }}
+                        {% else %}
+                            <span class="text-muted">n.v.t.</span>
+                        {% endif %}
+                        <br>
 
-					{% if app.user %}
-						<form method="post">
-							<input type="hidden" name="_token" value="{{ csrf_token('book_room_' ~ room.id) }}">
+                        <strong>Prijs per nacht:</strong>
+                        {% if room.price is not null %}
+                            € {{ room.price|number_format(2, ',', '.') }}
+                        {% else %}
+                            <span class="text-muted">n.v.t.</span>
+                        {% endif %}
+                    </p>
 
-							<div class="mb-3">
-								<label class="form-label">Aankomstdatum</label>
-								<input type="date" name="start_date" class="form-control" required>
-							</div>
+                </div>
+            </div>
+        </div>
 
-							<div class="mb-3">
-								<label class="form-label">Vertrekdatum</label>
-								<input type="date" name="end_date" class="form-control" required>
-							</div>
+        {# RECHTER KOLOM: RESERVERINGSFORMULIER #}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
 
-							<button type="submit" class="btn btn-success w-100">
-								Nu reserveren
-							</button>
-						</form>
-					{% else %}
-						<p class="text-muted">
-							Log in om een reservering voor deze kamer te maken.
-						</p>
-						<a href="{{ path('login', { redirect: path('hotel_room_show', { id: room.id }) }) }}" class="btn btn-primary w-100 mb-2">
-							Inloggen
-						</a>
-						<a href="{{ path('register') }}" class="btn btn-outline-secondary w-100">
-							Nog geen account? Registreer hier
-						</a>
-					{% endif %}
-				</div>
-			</div>
-		</div>
+                    <h5 class="card-title">Boek deze kamer</h5>
 
-		<a href="{{ path('hotel_rooms') }}" class="btn btn-link mt-3">
-			&larr; Terug naar overzicht
-		</a>
-	{% endblock %}
+                    {% if app.user %}
+                        <form method="post">
+                            <input type="hidden" name="_token" value="{{ csrf_token('book_room_' ~ room.id) }}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Aankomstdatum</label>
+                                <input type="date" name="start_date" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Vertrekdatum</label>
+                                <input type="date" name="end_date" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Nu reserveren
+                            </button>
+                        </form>
+                    {% else %}
+                        <p class="text-muted">Log in om een reservering voor deze kamer te maken.</p>
+                        <a href="{{ path('login', { redirect: path('hotel_room_show', { id: room.id }) }) }}"
+                           class="btn btn-primary w-100 mb-2">
+                            Inloggen
+                        </a>
+                        <a href="{{ path('register') }}" class="btn btn-outline-secondary w-100">
+                            Nog geen account? Registreer hier
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <a href="{{ path('hotel_rooms') }}" class="btn btn-link mt-3">
+            &larr; Terug naar overzicht
+        </a>
+    </div>
+
+{% endblock %}

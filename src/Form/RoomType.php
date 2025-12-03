@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Room;
+use App\Entity\RoomType as RoomTypeEntity;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -15,6 +17,13 @@ class RoomType extends AbstractType
         $builder
             ->add('name')
             ->add('price')
+            ->add('roomType', EntityType::class, [
+                'class' => RoomTypeEntity::class,
+                'choice_label' => 'name',
+                'placeholder' => 'Kies een kamertype',
+                'required' => false,
+                'label' => 'Kamertype',
+            ])
             ->add('images', CollectionType::class, [
                 'entry_type' => RoomImageType::class,
                 'allow_add' => true,
@@ -22,7 +31,6 @@ class RoomType extends AbstractType
                 'by_reference' => false,
                 'required' => false,
                 'prototype' => true,
-                'label' => false,
             ])
         ;
     }

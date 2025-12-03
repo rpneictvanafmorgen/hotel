@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nieuw kamertype{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Nieuw kamertype</h1>
+
+    {{ form_start(form, { attr: { id: 'room_type_new_form' } }) }}
+        {% include 'room_type/_form.html.twig' with { form: form } %}
+        {{ form_rest(form) }}
+    {{ form_end(form, { render_rest: false }) }}
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-sm btn-primary" form="room_type_new_form">
+            Opslaan
+        </button>
+
+        <a href="{{ path('room_type_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
+{% endblock %}

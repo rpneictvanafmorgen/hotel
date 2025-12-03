@@ -1,252 +1,242 @@
 {% block body %}
 
-	{# --- DATUMFILTER + TOGGLE + PRIJSFILTER --- #}
-	<div class="row g-3 mb-4 align-items-end">
-		<div class="col-md-3">
-			<label class="form-label">Aankomstdatum</label>
-			<input type="date" id="from_date_live" class="form-control">
-		</div>
-		<div class="col-md-3">
-			<label class="form-label">Vertrekdatum</label>
-			<input type="date" id="to_date_live" class="form-control">
-		</div>
-		<div class="col-md-3">
-			<label class="form-label">Prijs van (€)</label>
-			<input type="number" id="price_min" class="form-control" min="0" step="1" placeholder="Min. prijs">
-		</div>
-		<div class="col-md-3">
-			<label class="form-label">Prijs tot (€)</label>
-			<input type="number" id="price_max" class="form-control" min="0" step="1" placeholder="Max. prijs">
-		</div>
-	</div>
+    {# --- DATUMFILTER + TOGGLE + PRIJSFILTER --- #}
+    <div class="row g-3 mb-4 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Aankomstdatum</label>
+            <input type="date" id="from_date_live" class="form-control">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Vertrekdatum</label>
+            <input type="date" id="to_date_live" class="form-control">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Prijs van (€)</label>
+            <input type="number" id="price_min" class="form-control" min="0" step="1" placeholder="Min. prijs">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Prijs tot (€)</label>
+            <input type="number" id="price_max" class="form-control" min="0" step="1" placeholder="Max. prijs">
+        </div>
+    </div>
 
-	<div class="row g-3 mb-4 align-items-center">
-		<div class="col-md-6">
-			<div class="form-check">
-				<input class="form-check-input" type="checkbox" id="only_available" checked>
-				<label class="form-check-label" for="only_available">
-					Toon alleen beschikbare kamers
-				</label>
-			</div>
-		</div>
-		<div class="col-md-6 text-md-end">
-			<div id="availability-spinner" class="d-inline-block d-none">
-				<div class="spinner-border spinner-border-sm text-primary" role="status">
-					<span class="visually-hidden">Bezig met laden...</span>
-				</div>
-				<span class="ms-1 text-muted small">Beschikbaarheid wordt bijgewerkt...</span>
-			</div>
+    <div class="row g-3 mb-4 align-items-center">
+        <div class="col-md-6">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="only_available" checked>
+                <label class="form-check-label" for="only_available">
+                    Toon alleen beschikbare kamers
+                </label>
+            </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div id="availability-spinner" class="d-inline-block d-none">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Bezig met laden...</span>
+                </div>
+                <span class="ms-1 text-muted small">Beschikbaarheid wordt bijgewerkt...</span>
+            </div>
+        </div>
+    </div>
 
-		</div>
-	</div>
+    {# --- LIVE NAAMZOEKEN --- #}
+    <div class="mb-4">
+        <input type="text" id="room-search" class="form-control" placeholder="Zoek op kamernaam...">
+    </div>
 
-	{# --- LIVE NAAMZOEKEN --- #}
-	<div class="mb-4">
-		<input type="text" id="room-search" class="form-control" placeholder="Zoek op kamernaam...">
-	</div>
+    <div class="row" id="room-list">
 
-	<div class="row" id="room-list">
+        {% for room in rooms %}
+            <div class="col-md-4 mb-4 room-card"
+                 data-room-id="{{ room.id }}"
+                 data-room-name="{{ room.name|lower }}"
+                 data-room-price="{{ room.price is not null ? room.price + 0 : 0 }}">
 
-		{% for room in rooms %}
-			<div class="col-md-4 mb-4 room-card" data-room-id="{{ room.id }}" data-room-name="{{ room.name|lower }}" data-room-price="{{ room.price is not null ? room.price + 0 : 0 }}">
-				<div
-					class="card h-100 shadow-sm">
+                <div class="card h-100 shadow-sm">
 
-					{# COVER IMAGE LOGICA #}
-					{% set coverImage = null %}
-					{% set coverPosition = null %}
+                    {# COVER IMAGE LOGICA #}
+                    {% set coverImage = null %}
+                    {% set coverPosition = null %}
 
-					{% for image in room.images %}
-						{% if image.position is not null %}
-							{% if coverImage is null or image.position < coverPosition %}
-								{% set coverImage = image %}
-								{% set coverPosition = image.position %}
-							{% endif %}
-						{% endif %}
-					{% endfor %}
+                    {% for image in room.images %}
+                        {% if image.position is not null %}
+                            {% if coverImage is null or image.position < coverPosition %}
+                                {% set coverImage = image %}
+                                {% set coverPosition = image.position %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
 
-					{% if coverImage is null and room.images|length > 0 %}
-						{% set coverImage = room.images|first %}
-					{% endif %}
+                    {% if coverImage is null and room.images|length > 0 %}
+                        {% set coverImage = room.images|first %}
+                    {% endif %}
 
-					{% if coverImage %}
-						<img src="{{ asset('uploads/rooms/' ~ coverImage.filename) }}" class="card-img-top" alt="Foto van {{ room.name }}" style="object-fit: cover; height: 200px;">
-					{% else %}
-						<div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px; color:#888;">
-							<span>Geen afbeelding beschikbaar</span>
-						</div>
-					{% endif %}
+                    {% if coverImage %}
+                        <img src="{{ asset('uploads/rooms/' ~ coverImage.filename) }}"
+                             class="card-img-top"
+                             alt="Foto van {{ room.name }}"
+                             style="object-fit: cover; height: 200px;">
+                    {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center"
+                             style="height: 200px; color:#888;">
+                            <span>Geen afbeelding beschikbaar</span>
+                        </div>
+                    {% endif %}
 
-					<div class="card-body d-flex flex-column">
-						<h5 class="card-title">{{ room.name }}</h5>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ room.name }}</h5>
 
-						<p class="mb-1">
-							<strong>Prijs:</strong>
-							{% if room.price is not null %}
-								€
-								{{ room.price|number_format(2, ',', '.') }}
-								per nacht
-							{% else %}
-								<span class="text-muted">n.t.b.</span>
-							{% endif %}
-						</p>
+                        {# ⭐ NEW: Kamertype onder de titel #}
+                        {% if room.roomType %}
+                            <p class="mb-1 text-muted">
+                                <strong>Type:</strong> {{ room.roomType.name }}
+                            </p>
+                        {% endif %}
 
-						<p class="card-text text-muted">
-							Klik hieronder voor meer details of om een reservering te maken.
-						</p>
+                        <p class="mb-1">
+                            <strong>Prijs:</strong>
+                            {% if room.price is not null %}
+                                € {{ room.price|number_format(2, ',', '.') }} per nacht
+                            {% else %}
+                                <span class="text-muted">n.t.b.</span>
+                            {% endif %}
+                        </p>
 
-						<a href="{{ path('hotel_room_show', { id: room.id }) }}" class="btn btn-primary mt-auto">
-							Bekijk kamer
-						</a>
-					</div>
+                        <p class="card-text text-muted">
+                            Klik hieronder voor meer details of om een reservering te maken.
+                        </p>
 
-				</div>
-			</div>
-		{% else %}
-			<div class="col-12">
-				<p class="text-muted">Er zijn momenteel geen kamers beschikbaar.</p>
-			</div>
-		{% endfor %}
-	</div>
+                        <a href="{{ path('hotel_room_show', { id: room.id }) }}"
+                           class="btn btn-primary mt-auto">
+                            Bekijk kamer
+                        </a>
+                    </div>
 
-	<script>
-		const searchInput = document.getElementById('room-search');
-const fromInput = document.getElementById('from_date_live');
-const toInput = document.getElementById('to_date_live');
-const priceMinInput = document.getElementById('price_min');
-const priceMaxInput = document.getElementById('price_max');
-const onlyAvailableCheckbox = document.getElementById('only_available');
-const spinner = document.getElementById('availability-spinner');
-const cards = document.querySelectorAll('.room-card');
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p class="text-muted">Er zijn momenteel geen kamers beschikbaar.</p>
+            </div>
+        {% endfor %}
+    </div>
 
-let availableRoomIds = null; // null = geen datumfilter toegepast
+    <script>
+        const searchInput = document.getElementById('room-search');
+        const fromInput = document.getElementById('from_date_live');
+        const toInput = document.getElementById('to_date_live');
+        const priceMinInput = document.getElementById('price_min');
+        const priceMaxInput = document.getElementById('price_max');
+        const onlyAvailableCheckbox = document.getElementById('only_available');
+        const spinner = document.getElementById('availability-spinner');
+        const cards = document.querySelectorAll('.room-card');
 
-function showSpinner() {
-if (spinner) {
-spinner.classList.remove('d-none');
-}
-}
+        let availableRoomIds = null;
 
-function hideSpinner() {
-if (spinner) {
-spinner.classList.add('d-none');
-}
-}
+        function showSpinner() {
+            if (spinner) spinner.classList.remove('d-none');
+        }
 
-function applyFilters() {
-const term = searchInput.value.toLowerCase();
-const priceMin = priceMinInput.value ? parseFloat(priceMinInput.value) : null;
-const priceMax = priceMaxInput.value ? parseFloat(priceMaxInput.value) : null;
-const onlyAvailable = onlyAvailableCheckbox.checked;
+        function hideSpinner() {
+            if (spinner) spinner.classList.add('d-none');
+        }
 
-cards.forEach(card => {
-const nameMatches = card.dataset.roomName.includes(term);
+        function applyFilters() {
+            const term = searchInput.value.toLowerCase();
+            const priceMin = priceMinInput.value ? parseFloat(priceMinInput.value) : null;
+            const priceMax = priceMaxInput.value ? parseFloat(priceMaxInput.value) : null;
+            const onlyAvailable = onlyAvailableCheckbox.checked;
 
-const priceValue = parseFloat(card.dataset.roomPrice || '0');
-let priceMatches = true;
+            cards.forEach(card => {
+                const nameMatches = card.dataset.roomName.includes(term);
+                const priceValue = parseFloat(card.dataset.roomPrice || '0');
+                let priceMatches = true;
 
-if (priceMin !== null && priceValue < priceMin) {
-priceMatches = false;
-}
-if (priceMax !== null && priceValue > priceMax) {
-priceMatches = false;
-}
+                if (priceMin !== null && priceValue < priceMin) priceMatches = false;
+                if (priceMax !== null && priceValue > priceMax) priceMatches = false;
 
-const roomId = parseInt(card.dataset.roomId, 10);
-let availabilityMatches = true;
+                const roomId = parseInt(card.dataset.roomId, 10);
+                let availabilityMatches = true;
 
-// Alleen filteren op beschikbaarheid als de toggle aan staat
-if (onlyAvailable && Array.isArray(availableRoomIds)) {
-availabilityMatches = availableRoomIds.includes(roomId);
-}
+                if (onlyAvailable && Array.isArray(availableRoomIds)) {
+                    availabilityMatches = availableRoomIds.includes(roomId);
+                }
 
-const show = nameMatches && priceMatches && availabilityMatches;
-card.style.display = show ? 'block' : 'none';
-});
-}
+                const show = nameMatches && priceMatches && availabilityMatches;
+                card.style.display = show ? 'block' : 'none';
+            });
+        }
 
-function fetchAvailability() {
-const from = fromInput.value;
-const to = toInput.value;
+        function fetchAvailability() {
+            const from = fromInput.value;
+            const to = toInput.value;
 
-// Geen datums -> beschikbaarheidsfilter uit
-if (! from || ! to) {
-availableRoomIds = null;
-hideSpinner();
-applyFilters();
-return;
-}
+            if (!from || !to) {
+                availableRoomIds = null;
+                hideSpinner();
+                applyFilters();
+                return;
+            }
 
-// Ongeldige periode -> geen kamers beschikbaar
-if (to <= from) {
-availableRoomIds = [];
-hideSpinner();
-applyFilters();
-return;
-}
+            if (to <= from) {
+                availableRoomIds = [];
+                hideSpinner();
+                applyFilters();
+                return;
+            }
 
-showSpinner();
+            showSpinner();
 
-const params = new URLSearchParams({from_date: from, to_date: to});
+            const params = new URLSearchParams({from_date: from, to_date: to});
 
-fetch('{{ path('hotel_search_available_rooms') }}?' + params.toString(), {
-headers: {
-'X-Requested-With': 'XMLHttpRequest'
-}
-}).then(response => {
-if (!response.ok) {
-console.error('Fout bij ophalen beschikbaarheid');
-availableRoomIds = [];
-return null;
-}
-return response.json();
-}).then(data => {
-if (data) {
-availableRoomIds = data.roomIds || [];
-}
-}).catch(e => {
-console.error('AJAX error', e);
-availableRoomIds = [];
-}).then(() => {
-hideSpinner();
-applyFilters();
-});
+            fetch('{{ path('hotel_search_available_rooms') }}?' + params.toString(), {
+                headers: {'X-Requested-With': 'XMLHttpRequest'}
+            }).then(response => {
+                if (!response.ok) {
+                    console.error('Fout bij ophalen beschikbaarheid');
+                    availableRoomIds = [];
+                    return null;
+                }
+                return response.json();
+            }).then(data => {
+                if (data) {
+                    availableRoomIds = data.roomIds || [];
+                }
+            }).catch(e => {
+                console.error('AJAX error', e);
+                availableRoomIds = [];
+            }).then(() => {
+                hideSpinner();
+                applyFilters();
+            });
 
-// Extra failsafe: na max 3 seconden altijd spinner verstoppen
-setTimeout(hideSpinner, 3000);
-}
+            setTimeout(hideSpinner, 3000);
+        }
 
-// --- Initialize default dates (today + tomorrow) & disable past dates ---
-function formatDate(d) {
-return d.toISOString().split('T')[0];
-}
+        function formatDate(d) {
+            return d.toISOString().split('T')[0];
+        }
 
-const today = new Date();
-const tomorrow = new Date();
-tomorrow.setDate(today.getDate() + 1);
+        const today = new Date();
+        const tomorrow = new Date();
+        tomorrow.setDate(today.getDate() + 1);
 
-const minDate = formatDate(today);
-fromInput.value = formatDate(today);
-toInput.value = formatDate(tomorrow);
+        const minDate = formatDate(today);
+        fromInput.value = formatDate(today);
+        toInput.value = formatDate(tomorrow);
+        fromInput.setAttribute('min', minDate);
+        toInput.setAttribute('min', minDate);
 
-fromInput.setAttribute('min', minDate);
-toInput.setAttribute('min', minDate);
+        fetchAvailability();
 
-// Eerste beschikbaarheidscheck bij page load
-fetchAvailability();
-
-// Event listeners
-searchInput.addEventListener('input', applyFilters);
-priceMinInput.addEventListener('input', applyFilters);
-priceMaxInput.addEventListener('input', applyFilters);
-
-// ✅ Toggle "alleen beschikbare kamers" triggert nu ook een (re)search
-onlyAvailableCheckbox.addEventListener('change', () => { // Altijd opnieuw de beschikbaarheid ophalen
-fetchAvailability();
-});
-
-fromInput.addEventListener('input', fetchAvailability);
-toInput.addEventListener('input', fetchAvailability);
-	</script>
+        searchInput.addEventListener('input', applyFilters);
+        priceMinInput.addEventListener('input', applyFilters);
+        priceMaxInput.addEventListener('input', applyFilters);
+        onlyAvailableCheckbox.addEventListener('change', () => {
+            fetchAvailability();
+        });
+        fromInput.addEventListener('input', fetchAvailability);
+        toInput.addEventListener('input', fetchAvailability);
+    </script>
 
 {% endblock %}

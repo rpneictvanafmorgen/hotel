@@ -1,61 +1,69 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Kamer
-	{{ room.name }}
-{% endblock %}
+{% block title %}Kamer {{ room.name }}{% endblock %}
 
 {% block body %}
-	<h1 class="mb-4">Kamer:
-		{{ room.name }}</h1>
+    <h1 class="mb-4">Kamer: {{ room.name }}</h1>
 
-	<table class="table">
-		<tbody>
-			<tr>
-				<th scope="row">Id</th>
-				<td>{{ room.id }}</td>
-			</tr>
-			<tr>
-				<th scope="row">Naam</th>
-				<td>{{ room.name }}</td>
-			</tr>
-			<tr>
-				<th scope="row">Prijs</th>
-				<td>
-					{% if room.price is not null %}
-						€
-						{{ room.price|number_format(2, ',', '.') }}
-						per nacht
-					{% else %}
-						<span class="text-muted">n.v.t.</span>
-					{% endif %}
-				</td>
-			</tr>
-		</tbody>
-	</table>
+    <table class="table">
+        <tbody>
+            <tr>
+                <th scope="row">Id</th>
+                <td>{{ room.id }}</td>
+            </tr>
 
-	{% if room.images|length > 0 %}
-		<h2 class="h5 mt-4">Afbeeldingen</h2>
-		<div class="row">
-			{% for image in room.images %}
-				<div class="col-md-3 mb-3">
-					<img src="{{ asset('uploads/rooms/' ~ image.filename) }}" alt="Afbeelding voor {{ room.name }}" class="img-fluid rounded">
-				</div>
-			{% endfor %}
-		</div>
-	{% endif %}
+            <tr>
+                <th scope="row">Naam</th>
+                <td>{{ room.name }}</td>
+            </tr>
 
-	<div class="d-flex gap-2 mt-4">
-		<form method="get" action="{{ path('room_edit', { id: room.id }) }}" class="d-inline">
-			<button class="btn btn-sm btn-primary">
-				Bewerken
-			</button>
-		</form>
+            {# ⭐ NEW: RoomType #}
+            <tr>
+                <th scope="row">Kamertype</th>
+                <td>
+                    {% if room.roomType %}
+                        {{ room.roomType.name }}
+                    {% else %}
+                        <span class="text-muted">n.v.t.</span>
+                    {% endif %}
+                </td>
+            </tr>
 
-		{{ include('room/_delete_form.html.twig', { room: room }) }}
+            <tr>
+                <th scope="row">Prijs</th>
+                <td>
+                    {% if room.price is not null %}
+                        € {{ room.price|number_format(2, ',', '.') }} per nacht
+                    {% else %}
+                        <span class="text-muted">n.v.t.</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
-		<a href="{{ path('room_index') }}" class="btn btn-sm btn-secondary ms-auto">
-			Terug naar overzicht
-		</a>
-	</div>
+    {% if room.images|length > 0 %}
+        <h2 class="h5 mt-4">Afbeeldingen</h2>
+        <div class="row">
+            {% for image in room.images %}
+                <div class="col-md-3 mb-3">
+                    <img src="{{ asset('uploads/rooms/' ~ image.filename) }}"
+                         alt="Afbeelding voor {{ room.name }}"
+                         class="img-fluid rounded">
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
+    <div class="d-flex gap-2 mt-4">
+        <form method="get" action="{{ path('room_edit', { id: room.id }) }}" class="d-inline">
+            <button class="btn btn-sm btn-primary">Bewerken</button>
+        </form>
+
+        {{ include('room/_delete_form.html.twig', { room: room }) }}
+
+        <a href="{{ path('room_index') }}" class="btn btn-sm btn-secondary ms-auto">
+            Terug naar overzicht
+        </a>
+    </div>
 {% endblock %}
